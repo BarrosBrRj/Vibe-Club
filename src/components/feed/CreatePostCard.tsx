@@ -392,16 +392,16 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
   };
 
   return (
-    <div id="create-post-card" className="w-full max-w-full bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5 mb-4 scroll-mt-20 font-sans">
-      <div className="bg-gradient-to-r from-purple-50 via-pink-50 to-white text-slate-800 font-extrabold text-sm px-4 py-2.5 -mx-4 sm:-mx-5 -mt-4 sm:-mt-5 mb-3.5 border-b border-purple-100 flex items-center justify-between">
-        <span className="font-extrabold text-slate-900">Mural de Recados & Atualizações</span>
-        <span className="text-xs font-medium text-purple-700">Compartilhe uma novidade, foto ou recado</span>
+    <div id="create-post-card" className="w-full max-w-full vibe-textured-card p-4 sm:p-5 mb-4 scroll-mt-20 font-sans overflow-hidden">
+      <div className="vibe-embossed-header font-extrabold text-sm px-4 py-2.5 -mx-4 sm:-mx-5 -mt-4 sm:-mt-5 mb-3.5 flex items-center justify-between">
+        <span className="font-extrabold">Mural de Recados & Atualizações</span>
+        <span className="text-xs font-medium text-amber-200">Compartilhe uma novidade, foto ou recado</span>
       </div>
       <div className="flex items-start gap-3.5 w-full max-w-full min-w-0">
         <img
           src={currentUser.avatar}
           alt={currentUser.name}
-          className="w-12 h-12 rounded-full border-2 border-purple-200 object-cover shrink-0 shadow-xs"
+          className="w-12 h-12 rounded-full border-2 border-amber-400/70 object-cover shrink-0 shadow-sm"
         />
         <div className="flex-1 min-w-0 w-full max-w-full">
           <form onSubmit={handleSubmit} className="space-y-3 w-full max-w-full min-w-0">
@@ -412,7 +412,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
               value={content}
               onChange={(e) => setContent(e.target.value)}
               placeholder={`No que você está pensando, ${currentUser.name.split(' ')[0]}? Deixe um recado...`}
-              className="w-full p-3 bg-slate-50 text-sm sm:text-base border border-slate-200 rounded-xl outline-hidden focus:border-purple-500 focus:ring-1 focus:ring-purple-200 resize-none font-normal"
+              className="w-full p-3 vibe-textured-subpanel text-sm sm:text-base rounded-xl outline-hidden focus:border-purple-500 focus:ring-1 focus:ring-purple-300 resize-none font-normal"
             />
 
             {/* Painel Emoticons Animados do Google Noto */}
@@ -494,7 +494,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
                             }
                           }
                         }}
-                        className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-black/50 hover:bg-black/70 text-white flex items-center justify-center backdrop-blur-xs transition-transform active:scale-95"
+                        className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-black/75 hover:bg-black/90 text-white flex items-center justify-center transition-transform active:scale-95"
                       >
                         {isVideoPlayingPreview ? (
                           <Pause className="w-6 h-6" />
@@ -505,11 +505,11 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
 
                       {/* Duration & Size Badges */}
                       <div className="absolute top-2 left-2 flex items-center gap-1.5">
-                        <span className="px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md text-white font-mono text-[11px] font-bold">
+                        <span className="px-2 py-0.5 rounded-lg bg-slate-950/90 text-white font-mono text-[11px] font-bold">
                           ⏱️ {formatDuration(videoDuration)} / 01:00
                         </span>
                         {videoFile && (
-                          <span className="px-2 py-0.5 rounded-lg bg-black/70 backdrop-blur-md text-slate-200 text-[11px]">
+                          <span className="px-2 py-0.5 rounded-lg bg-slate-950/90 text-slate-200 text-[11px]">
                             📦 {(videoFile.size / (1024 * 1024)).toFixed(1)} MB
                           </span>
                         )}
@@ -520,7 +520,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
                         <button
                           type="button"
                           onClick={handleClearMedia}
-                          className="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold backdrop-blur-md flex items-center gap-1 cursor-pointer transition-colors shadow-md"
+                          className="px-2.5 py-1 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-md"
                           title="Remover e cancelar vídeo"
                         >
                           <X className="w-3.5 h-3.5" />
@@ -530,7 +530,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
 
                       {/* Thumbnail generation indicator */}
                       {videoThumbnail && (
-                        <div className="absolute bottom-2 left-2 px-2 py-0.5 bg-black/60 backdrop-blur-md rounded-lg text-[10px] text-emerald-300 font-medium flex items-center gap-1">
+                        <div className="absolute bottom-2 left-2 px-2 py-0.5 bg-slate-950/90 rounded-lg text-[10px] text-emerald-300 font-medium flex items-center gap-1">
                           <Check className="w-3 h-3 text-emerald-400" /> Miniatura automática gerada
                         </div>
                       )}
@@ -541,7 +541,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
                       <div className="p-3 bg-white rounded-2xl border border-indigo-200 shadow-xs space-y-2 animate-in fade-in">
                         <div className="flex items-center justify-between text-xs font-bold text-indigo-950">
                           <span className="flex items-center gap-1.5">
-                            <Cloud className="w-4 h-4 text-sky-500 animate-pulse" />
+                            <Cloud className="w-4 h-4 text-sky-500" />
                             Enviando vídeo para o Cloudinary ({uploadProgress}%)
                           </span>
                           <button
@@ -574,8 +574,8 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
 
                     {/* Badge se for GIF */}
                     {(isGif || mediaUrl.includes('.gif') || mediaUrl.includes('giphy.com')) && (
-                      <div className="absolute top-2 left-2 px-2.5 py-1 rounded-xl bg-black/75 backdrop-blur-md text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                      <div className="absolute top-2 left-2 px-2.5 py-1 rounded-xl bg-slate-950/90 text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
+                        <span className="w-2 h-2 rounded-full bg-emerald-400" />
                         <span>GIF</span>
                         {mediaUrl.includes('giphy') && <span className="text-purple-300 font-bold">• GIPHY</span>}
                       </div>
@@ -586,7 +586,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
                         <button
                           type="button"
                           onClick={() => setIsGiphyModalOpen(true)}
-                          className="px-2.5 py-1.5 bg-black/70 hover:bg-black/90 text-white rounded-xl text-xs font-bold backdrop-blur-md flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-2.5 py-1.5 bg-slate-950/90 hover:bg-black text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <RefreshCw className="w-3 h-3" />
                           <span>Trocar GIF</span>
@@ -595,7 +595,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
                         <button
                           type="button"
                           onClick={() => fileInputRef.current?.click()}
-                          className="px-2.5 py-1.5 bg-black/70 hover:bg-black/90 text-white rounded-xl text-xs font-bold backdrop-blur-md flex items-center gap-1 cursor-pointer transition-colors"
+                          className="px-2.5 py-1.5 bg-slate-950/90 hover:bg-black text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors"
                         >
                           <RefreshCw className="w-3 h-3" />
                           <span>Trocar</span>
@@ -604,7 +604,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
                       <button
                         type="button"
                         onClick={handleClearMedia}
-                        className="px-2.5 py-1.5 bg-red-600/85 hover:bg-red-600 text-white rounded-xl text-xs font-bold backdrop-blur-md flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
+                        className="px-2.5 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 cursor-pointer transition-colors shadow-sm"
                         title="Remover mídia do post"
                       >
                         <X className="w-3.5 h-3.5" />
@@ -849,7 +849,7 @@ export const CreatePostCard: React.FC<{ defaultCommunityId?: string }> = ({ defa
               >
                 {isUploading ? (
                   <>
-                    <Cloud className="w-3.5 h-3.5 animate-pulse" />
+                    <Cloud className="w-3.5 h-3.5" />
                     <span>Enviando {uploadProgress}%</span>
                   </>
                 ) : (

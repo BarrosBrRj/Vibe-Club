@@ -8,6 +8,7 @@ import { useApp } from '../../context/AppContext';
 import { CreatePostCard } from './CreatePostCard';
 import { PostCard } from './PostCard';
 import { ReelsView } from '../video/ReelsView';
+import { Vibe3DSocialStage } from '../three/Vibe3DSocialStage';
 
 export const FeedView: React.FC = () => {
   const { posts, currentUser, allUsers, setViewingUserId, setActiveTab, isUserBlocked } = useApp();
@@ -32,16 +33,22 @@ export const FeedView: React.FC = () => {
 
   return (
     <div className="space-y-4 font-sans w-full min-w-0">
+
+      {/* 0. Interactive 3D Social Galaxy Stage */}
+      <Vibe3DSocialStage
+        mode="embedded"
+        onToggleFullscreen={() => setActiveTab('world3d')}
+      />
       
-      {/* 1. Classic Orkut-Style Home Profile Dashboard */}
+      {/* 1. Home Profile Dashboard */}
       {currentUser && (
-        <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
+        <div className="vibe-textured-card overflow-hidden">
           
-          {/* Header Bar */}
-          <div className="bg-gradient-to-r from-purple-50 via-pink-50 to-white px-4 py-2.5 border-b border-purple-100 flex items-center justify-between text-sm">
+          {/* Embossed Header Bar */}
+          <div className="vibe-embossed-header px-4 py-2.5 flex items-center justify-between text-sm">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-4 h-4 text-purple-600" />
-              <span className="font-extrabold text-slate-900">
+              <Sparkles className="w-4 h-4 text-amber-300" />
+              <span className="font-extrabold">
                 Página Inicial de {currentUser.name}
               </span>
             </div>
@@ -50,7 +57,7 @@ export const FeedView: React.FC = () => {
                 setViewingUserId(currentUser.id);
                 setActiveTab('profile');
               }}
-              className="text-xs text-purple-700 hover:underline font-bold cursor-pointer"
+              className="text-xs text-amber-200 hover:text-white hover:underline font-bold cursor-pointer"
             >
               [ ver meu perfil ]
             </button>
@@ -168,10 +175,10 @@ export const FeedView: React.FC = () => {
       )}
 
       {/* 2. Friends Updates & Vibes Bar */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl shadow-xs overflow-hidden">
-        <div className="bg-gradient-to-r from-purple-50 via-pink-50 to-white text-slate-800 font-extrabold text-sm px-4 py-2.5 border-b border-purple-100 flex items-center justify-between">
-          <span className="text-slate-900 font-extrabold">Vibes dos Amigos & Histórias</span>
-          <span className="text-xs text-purple-600 font-semibold">Atualizações recentes</span>
+      <div className="vibe-textured-card overflow-hidden">
+        <div className="vibe-embossed-header font-extrabold text-sm px-4 py-2.5 flex items-center justify-between">
+          <span className="font-extrabold">Vibes dos Amigos & Histórias</span>
+          <span className="text-xs text-amber-200 font-semibold">Atualizações recentes</span>
         </div>
         <div className="p-3.5 overflow-x-auto">
           <div className="flex items-center gap-4 min-w-0 w-max">
@@ -232,59 +239,39 @@ export const FeedView: React.FC = () => {
       {/* 3. Create Post / Mural Card */}
       <CreatePostCard />
 
-      {/* 4. Feed Navigation Folder Tabs (Classic Orkut Aesthetic) */}
-      <div className="flex items-center flex-wrap gap-2 border-b border-slate-200 pb-2 px-1 bg-white/70 p-2 rounded-2xl shadow-xs">
+      {/* 4. Feed Navigation Folder Tabs */}
+      <div className="vibe-textured-card flex items-center flex-wrap gap-2 p-2.5">
         <button
           onClick={() => setFeedFilter('all')}
-          className={`px-4 py-2 text-sm font-bold rounded-xl cursor-pointer transition-all ${
-            feedFilter === 'all'
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xs'
-              : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50'
-          }`}
+          className={feedFilter === 'all' ? 'vibe-tab-active' : 'vibe-tab'}
         >
           Todos os posts
         </button>
 
         <button
           onClick={() => setFeedFilter('friends')}
-          className={`px-4 py-2 text-sm font-bold rounded-xl cursor-pointer transition-all ${
-            feedFilter === 'friends'
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xs'
-              : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50'
-          }`}
+          className={feedFilter === 'friends' ? 'vibe-tab-active' : 'vibe-tab'}
         >
           Amigos
         </button>
 
         <button
           onClick={() => setFeedFilter('communities')}
-          className={`px-4 py-2 text-sm font-bold rounded-xl cursor-pointer transition-all ${
-            feedFilter === 'communities'
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xs'
-              : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50'
-          }`}
+          className={feedFilter === 'communities' ? 'vibe-tab-active' : 'vibe-tab'}
         >
           Clubes & Comunidades
         </button>
 
         <button
           onClick={() => setFeedFilter('videos')}
-          className={`px-4 py-2 text-sm font-bold rounded-xl cursor-pointer transition-all ${
-            feedFilter === 'videos'
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xs'
-              : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50'
-          }`}
+          className={feedFilter === 'videos' ? 'vibe-tab-active' : 'vibe-tab'}
         >
           Vídeos
         </button>
 
         <button
           onClick={() => setFeedFilter('saved')}
-          className={`px-4 py-2 text-sm font-bold rounded-xl cursor-pointer transition-all ${
-            feedFilter === 'saved'
-              ? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-xs'
-              : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50'
-          }`}
+          className={feedFilter === 'saved' ? 'vibe-tab-active' : 'vibe-tab'}
         >
           Salvos
         </button>
@@ -300,7 +287,7 @@ export const FeedView: React.FC = () => {
               <PostCard key={post.id} post={post} />
             ))
           ) : (
-            <div className="bg-white border border-slate-200/90 rounded-2xl p-10 text-center text-sm text-slate-500 shadow-xs">
+            <div className="vibe-textured-card p-10 text-center text-sm text-slate-600">
               Nenhuma publicação encontrada nesta categoria.
             </div>
           )}

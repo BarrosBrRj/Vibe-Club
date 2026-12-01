@@ -24,7 +24,14 @@ export type ActiveTab =
   | 'ads'
   | 'marketplace'
   | 'chat'
+  | 'world3d'
   | 'landing';
+
+export type TextureStudioTheme =
+  | 'velvet_gold'
+  | 'mineral_copper'
+  | 'cyber_carbon'
+  | 'crystal_porcelain';
 
 export type RelationshipStatus = 'single' | 'dating' | 'married' | 'complicated' | 'open';
 

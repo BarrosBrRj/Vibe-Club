@@ -162,7 +162,7 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
   );
 
   return (
-    <article className="w-full max-w-full bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:border-purple-200 transition-all p-4 mb-3.5 overflow-hidden relative font-sans">
+    <article className="w-full max-w-full vibe-textured-card hover:border-amber-500/70 transition-all p-4 mb-3.5 overflow-hidden relative font-sans">
       
       {/* Header: Author Info */}
       <div className="flex items-center justify-between gap-2.5 mb-2.5">
@@ -445,7 +445,7 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
       {/* Sponsored Ad Badge */}
       {post.isBoosted && post.boostStatus === 'active' && (
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-purple-500/10 via-pink-500/10 to-transparent border border-purple-200 text-purple-700 text-xs font-black tracking-wide w-fit mb-2.5 shadow-2xs">
-          <Sparkles className="w-3.5 h-3.5 text-purple-600 animate-pulse" />
+          <Sparkles className="w-3.5 h-3.5 text-purple-600" />
           <span>PATROCINADO • 🚀 IMPULSIONADO</span>
         </div>
       )}
@@ -502,7 +502,7 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
 
       {/* Poll Component */}
       {post.poll && (
-        <div className="my-3 p-3.5 bg-slate-50/80 rounded-2xl border border-slate-200 space-y-2.5">
+        <div className="my-3 p-3.5 vibe-textured-subpanel rounded-2xl space-y-2.5">
           <div className="font-bold text-xs sm:text-sm text-slate-800 flex items-center justify-between">
             <span>📊 {post.poll.question}</span>
             <span className="text-xs text-slate-500 font-normal">
@@ -558,8 +558,8 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
             loading="lazy"
           />
           {isGifMedia && (
-            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-black/75 backdrop-blur-md text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-xl bg-slate-950/90 border border-white/15 text-white font-black text-[10px] tracking-wider uppercase flex items-center gap-1.5 shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>GIF</span>
               {post.mediaUrl.includes('giphy') && <span className="text-purple-300 font-bold">• GIPHY</span>}
             </div>
@@ -665,7 +665,7 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
                 className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs hover:bg-emerald-100 transition-colors cursor-pointer shrink-0"
                 title="Ver métricas da campanha"
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-500" />
                 <span>🚀 Ativo</span>
               </button>
             ) : post.boostStatus === 'in_review' ? (
@@ -773,7 +773,7 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
           <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
             {post.comments && post.comments.length > 0 ? (
               post.comments.map(c => (
-                <div key={c.id} className="flex items-start gap-2.5 p-2 bg-slate-50/70 rounded-xl text-xs group/comment">
+                <div key={c.id} className="flex items-start gap-2.5 p-2 vibe-textured-subpanel rounded-xl text-xs group/comment">
                   <img
                     src={c.authorAvatar}
                     alt={c.authorName}
@@ -843,8 +843,8 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
 
       {/* Delete Confirmation Modal */}
       {isDeleteModalOpen && (
-        <div id={`delete-modal-${post.id}`} className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-4 animate-in fade-in zoom-in-95">
+        <div id={`delete-modal-${post.id}`} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="vibe-textured-card max-w-sm w-full p-5 space-y-4 animate-in fade-in zoom-in-95">
             <div className="w-12 h-12 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto">
               <Trash2 className="w-6 h-6" />
             </div>
@@ -881,8 +881,8 @@ export const PostCard: React.FC<{ post: Post }> = ({ post }) => {
 
       {/* Alterar Privacidade Modal */}
       {isPrivacyModalOpen && (
-        <div id={`privacy-modal-${post.id}`} className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full p-5 space-y-4 animate-in fade-in zoom-in-95">
+        <div id={`privacy-modal-${post.id}`} className="fixed inset-0 z-50 bg-black/70 flex items-center justify-center p-4">
+          <div className="vibe-textured-card max-w-sm w-full p-5 space-y-4 animate-in fade-in zoom-in-95">
             <div className="flex items-center justify-between pb-2 border-b border-slate-100">
               <div className="flex items-center gap-2">
                 <Globe className="w-4 h-4 text-purple-600" />

@@ -53,7 +53,7 @@ export const RealtimeNotificationAlert: React.FC<RealtimeNotificationAlertProps>
         return (
           <div
             key={item.id}
-            className={`pointer-events-auto bg-white/95 backdrop-blur-md rounded-2xl border ${borderColor} shadow-xl p-3.5 sm:p-4 animate-in slide-in-from-top-4 duration-300 transition-all hover:scale-102 flex flex-col gap-2.5 bg-gradient-to-r ${accentGlow}`}
+            className={`pointer-events-auto vibe-textured-card border ${borderColor} shadow-2xl p-3.5 sm:p-4 animate-in slide-in-from-top-4 duration-300 transition-all hover:scale-102 flex flex-col gap-2.5 bg-gradient-to-r ${accentGlow}`}
           >
             {/* Top row: Avatar + Actor Name + Action description + Dismiss */}
             <div className="flex items-start gap-3">

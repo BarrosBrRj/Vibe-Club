@@ -2,11 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Search, Bell, MessageSquare, User as UserIcon, 
   Coins, Crown, LogOut, Settings, HelpCircle, 
-  ShieldAlert, PlusCircle, Wallet, X, ChevronDown
+  ShieldAlert, PlusCircle, Wallet, ChevronDown, Box
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { ActiveTab } from '../../types';
 import { NotificationsPanel } from '../notifications/NotificationsPanel';
+import { TEXTURE_THEME_CONFIGS } from '../three/proceduralTextures';
+import { TextureStudioTheme } from '../../types';
 
 export const Navbar: React.FC = () => {
   const { 
@@ -29,7 +30,9 @@ export const Navbar: React.FC = () => {
     setIsHelpModalOpen, 
     setIsAdminModalOpen,
     allUsers,
-    communities
+    communities,
+    textureTheme,
+    setTextureTheme
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -73,7 +76,7 @@ export const Navbar: React.FC = () => {
   ).slice(0, 3) : [];
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 shadow-2xs w-full max-w-full text-slate-800">
+    <header className="sticky top-0 z-40 vibe-textured-navbar w-full max-w-full text-slate-800">
       <div className="w-full max-w-[1240px] mx-auto px-3 sm:px-4 py-2 sm:py-2.5">
         
         <div className="flex items-center justify-between gap-3">
@@ -165,6 +168,18 @@ export const Navbar: React.FC = () => {
               Vídeos
             </button>
             <button
+              onClick={() => setActiveTab('world3d')}
+              className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
+                activeTab === 'world3d'
+                  ? 'vibe-tab-active'
+                  : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50/80'
+              }`}
+              title="Explorar Galáxia Social 3D Interativa"
+            >
+              <Box className="w-3.5 h-3.5" />
+              <span>Mundo 3D</span>
+            </button>
+            <button
               onClick={() => setActiveTab('marketplace')}
               className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                 activeTab === 'marketplace'
@@ -254,6 +269,32 @@ export const Navbar: React.FC = () => {
               )}
             </div>
 
+            {/* Tactile 3D Texture Studio Theme Swatches */}
+            <div
+              className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-xl vibe-textured-subpanel"
+              title="Textura 3D do Ambiente"
+            >
+              {(Object.keys(TEXTURE_THEME_CONFIGS) as TextureStudioTheme[]).map((key) => {
+                const cfg = TEXTURE_THEME_CONFIGS[key];
+                const isSelected = textureTheme === key;
+                return (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setTextureTheme(key)}
+                    title={`Textura 3D: ${cfg.label}`}
+                    aria-label={`Textura 3D ${cfg.label}`}
+                    style={{ background: cfg.swatchGradient }}
+                    className={`w-4 h-4 rounded-full cursor-pointer transition-transform border ${
+                      isSelected
+                        ? 'scale-115 border-white ring-2 ring-amber-500 shadow-sm'
+                        : 'border-white/70 opacity-75 hover:opacity-100 hover:scale-105'
+                    }`}
+                  />
+                );
+              })}
+            </div>
+
             {/* Authenticated Actions */}
             {isAuthenticated && currentUser ? (
               <div className="flex items-center gap-1.5 sm:gap-2">
@@ -261,7 +302,7 @@ export const Navbar: React.FC = () => {
                 {/* Vibes Balance Chip */}
                 <button
                   onClick={() => openWalletModal('balance')}
-                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-50 to-amber-100 hover:from-amber-100 hover:to-amber-200 border border-amber-200 text-amber-900 rounded-xl font-bold text-xs shadow-2xs transition-all cursor-pointer"
+                  className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 bg-gradient-to-r from-amber-50 to-amber-100 hover:from-amber-100 hover:to-amber-200 border border-amber-300/70 text-amber-900 rounded-xl font-bold text-xs shadow-2xs transition-all cursor-pointer"
                   title="Suas Vibes (Saldo)"
                 >
                   <Coins className="w-3.5 h-3.5 text-amber-600 fill-amber-400" />
@@ -285,7 +326,7 @@ export const Navbar: React.FC = () => {
                 >
                   <MessageSquare className="w-5 h-5" />
                   {unreadMessagesCount > 0 && (
-                    <span className="absolute 1 top-1 right-1 w-2 h-2 bg-pink-500 rounded-full ring-2 ring-white animate-pulse" />
+                    <span className="absolute top-1 right-1 w-2 h-2 bg-pink-500 rounded-full ring-2 ring-white" />
                   )}
                 </button>
 

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Compass, PlusCircle, MessageSquare, User } from 'lucide-react';
+import { Home, Compass, PlusCircle, MessageSquare, User, Box } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const MobileBottomNav: React.FC = () => {
@@ -15,7 +15,7 @@ export const MobileBottomNav: React.FC = () => {
   } = useApp();
 
   return (
-    <div className="lg:hidden fixed bottom-0 left-0 right-0 w-full max-w-full z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-1.5 px-3 shadow-lg safe-area-pb font-sans">
+    <div className="lg:hidden fixed bottom-0 left-0 right-0 w-full max-w-full z-40 vibe-textured-navbar border-t border-amber-500/30 py-1.5 px-2 shadow-lg safe-area-pb font-sans">
       <div className="flex items-center justify-around w-full max-w-md mx-auto">
         
         {/* 1. Início */}
@@ -25,28 +25,28 @@ export const MobileBottomNav: React.FC = () => {
             setActiveTab('home');
             if (currentUser) setViewingUserId(currentUser.id);
           }}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
             activeTab === 'home' || activeTab === 'feed'
-              ? 'text-purple-700 font-extrabold bg-purple-50'
-              : 'text-slate-500 hover:text-purple-600'
+              ? 'text-purple-700 font-extrabold bg-purple-100/70'
+              : 'text-slate-600 hover:text-purple-600'
           }`}
         >
           <Home className="w-4 h-4 mb-0.5" />
           <span className="text-[10px]">Início</span>
         </button>
 
-        {/* 2. Comunidades */}
+        {/* 2. Mundo 3D */}
         <button
-          id="mobile-nav-communities"
-          onClick={() => setActiveTab('communities')}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
-            activeTab === 'communities'
-              ? 'text-purple-700 font-extrabold bg-purple-50'
-              : 'text-slate-500 hover:text-purple-600'
+          id="mobile-nav-world3d"
+          onClick={() => setActiveTab('world3d')}
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+            activeTab === 'world3d'
+              ? 'text-purple-700 font-extrabold bg-purple-100/70'
+              : 'text-slate-600 hover:text-purple-600'
           }`}
         >
-          <Compass className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px]">Clubes</span>
+          <Box className="w-4 h-4 mb-0.5" />
+          <span className="text-[10px]">Mundo 3D</span>
         </button>
 
         {/* 3. Central Create Button (+) in Vibe Clube Gradient */}
@@ -65,26 +65,40 @@ export const MobileBottomNav: React.FC = () => {
           <PlusCircle className="w-6 h-6" />
         </button>
 
-        {/* 4. Chat / Mensagens */}
+        {/* 4. Clubes */}
+        <button
+          id="mobile-nav-communities"
+          onClick={() => setActiveTab('communities')}
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
+            activeTab === 'communities'
+              ? 'text-purple-700 font-extrabold bg-purple-100/70'
+              : 'text-slate-600 hover:text-purple-600'
+          }`}
+        >
+          <Compass className="w-4 h-4 mb-0.5" />
+          <span className="text-[10px]">Clubes</span>
+        </button>
+
+        {/* 5. Chat / Mensagens */}
         <button
           id="mobile-nav-chat"
           onClick={() => setActiveTab('chat')}
-          className={`flex flex-col items-center justify-center py-1 px-2.5 rounded-xl text-xs font-semibold cursor-pointer relative transition-colors ${
+          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-semibold cursor-pointer relative transition-colors ${
             activeTab === 'chat'
-              ? 'text-purple-700 font-extrabold bg-purple-50'
-              : 'text-slate-500 hover:text-purple-600'
+              ? 'text-purple-700 font-extrabold bg-purple-100/70'
+              : 'text-slate-600 hover:text-purple-600'
           }`}
         >
           <MessageSquare className="w-4 h-4 mb-0.5" />
           <span className="text-[10px]">Chat</span>
           {unreadMessagesCount > 0 && (
-            <span className="absolute top-0.5 right-1.5 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[8px] font-bold px-1 rounded-full">
+            <span className="absolute top-0.5 right-1 bg-gradient-to-r from-pink-500 to-rose-500 text-white text-[8px] font-bold px-1 rounded-full">
               {unreadMessagesCount}
             </span>
           )}
         </button>
 
-        {/* 5. Perfil */}
+        {/* 6. Perfil */}
         <button
           id="mobile-nav-profile"
           onClick={() => {

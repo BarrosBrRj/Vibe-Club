@@ -8,7 +8,7 @@ import {
   BoostCampaign, AdObjective, BillingModel, AdAudience, AdStatus,
   CommunityType, MarketplaceItem, MessageItem, ChatConversation,
   WalletTab, VibesTransaction, MarketplaceAdSpend, SavedPaymentMethod,
-  ReportItem, ReportTarget, ModerationAuditAction, ShareTarget
+  ReportItem, ReportTarget, ModerationAuditAction, ShareTarget, TextureStudioTheme
 } from '../types';
 import { 
   INITIAL_USERS, INITIAL_COMMUNITIES, 
@@ -90,6 +90,10 @@ interface AppContextType {
   toasts: ToastItem[];
   toast?: ToastItem | null;
   showToast: (message: string, type?: 'success' | 'info' | 'error' | 'vibe') => void;
+
+  // 3D & Tactile Texture Studio Theme
+  textureTheme: TextureStudioTheme;
+  setTextureTheme: (theme: TextureStudioTheme) => void;
 
   // Auth & Onboarding
   login: (email: string, pass: string) => boolean;
@@ -430,6 +434,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [activeLiveAlerts, setActiveLiveAlerts] = useState<NotificationItem[]>([]);
+  const [textureTheme, setTextureThemeState] = useState<TextureStudioTheme>(() => {
+    return safeStorage.getItem<TextureStudioTheme>('vibe_texture_theme', 'velvet_gold');
+  });
+  const setTextureTheme = (theme: TextureStudioTheme) => {
+    setTextureThemeState(theme);
+    safeStorage.setItem('vibe_texture_theme', theme);
+  };
 
   // Modals
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
@@ -3171,6 +3182,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toasts,
         toast: toasts[0] || null,
         showToast,
+        textureTheme,
+        setTextureTheme,
 
         login,
         loginAsGuest,

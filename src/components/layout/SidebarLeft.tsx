@@ -85,9 +85,9 @@ export const SidebarLeft: React.FC = () => {
   return (
     <aside className="w-56 sm:w-60 shrink-0 hidden md:block space-y-3 font-sans">
       
-      {/* 1. User Profile Card (Classic Orkut Box) */}
+      {/* 1. User Profile Card (Tactile Textured Box) */}
       {displayUser && (
-        <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-xs">
+        <div className="vibe-textured-card p-3.5 overflow-hidden">
           
           <div className="relative group">
             <div 
@@ -99,7 +99,7 @@ export const SidebarLeft: React.FC = () => {
                   setActiveTab('profile');
                 }
               }}
-              className="w-full aspect-square rounded-2xl overflow-hidden cursor-pointer relative border border-slate-200/90 shadow-xs bg-slate-100 flex items-center justify-center"
+              className="w-full aspect-square rounded-2xl overflow-hidden cursor-pointer relative border-2 border-amber-400/50 shadow-md vibe-textured-subpanel flex items-center justify-center"
               title={isOwnProfile ? 'Clique para trocar sua foto de perfil' : `Ver perfil de ${displayUser.name}`}
             >
               {displayUser.avatar && !avatarError ? (
@@ -165,8 +165,11 @@ export const SidebarLeft: React.FC = () => {
       )}
 
       {/* 2. Classic Vertical Actions List */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-2 shadow-xs">
-        <div className="space-y-1 text-sm">
+      <div className="vibe-textured-card overflow-hidden">
+        <div className="vibe-embossed-header px-3.5 py-2 text-xs font-extrabold uppercase tracking-wider">
+          Menu do Perfil
+        </div>
+        <div className="p-2 space-y-1 text-sm">
           
           <button
             onClick={() => handleActionClick('scraps')}
@@ -258,16 +261,23 @@ export const SidebarLeft: React.FC = () => {
       </div>
 
       {/* 3. Vibe Clube Quick Navigation */}
-      <div className="bg-white border border-slate-200/90 rounded-2xl p-3.5 shadow-xs text-sm space-y-2.5">
-        <div className="font-extrabold text-slate-900 flex items-center gap-1.5 pb-1.5 border-b border-slate-100 text-xs uppercase tracking-wider text-purple-700">
-          <Sparkles className="w-4 h-4 text-purple-600" />
+      <div className="vibe-textured-card overflow-hidden text-sm">
+        <div className="vibe-embossed-header font-extrabold flex items-center gap-1.5 px-3.5 py-2.5 text-xs uppercase tracking-wider">
+          <Sparkles className="w-4 h-4 text-amber-300" />
           <span>Atalhos Vibe Clube</span>
         </div>
         
-        <div className="space-y-1">
+        <div className="p-2.5 space-y-1">
+          <button
+            onClick={() => setActiveTab('world3d')}
+            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-gradient-to-r from-purple-900/10 to-amber-500/15 hover:from-purple-900/20 hover:to-amber-500/25 border border-amber-500/30 text-purple-950 text-left font-extrabold cursor-pointer transition-all"
+          >
+            <span className="text-base">🌐</span>
+            <span>Mundo 3D Interativo</span>
+          </button>
           <button
             onClick={() => setActiveTab('communities')}
-            className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-purple-50 text-slate-700 hover:text-purple-700 text-left font-semibold cursor-pointer"
+            className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-purple-100/70 text-slate-800 hover:text-purple-800 text-left font-semibold cursor-pointer"
           >
             <span className="text-base">🏘️</span>
             <span>Comunidades</span>
