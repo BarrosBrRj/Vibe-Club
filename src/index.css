@@ -319,3 +319,73 @@ video {
   background: #090d16;
   color: #f1f5f9;
 }
+
+
+/* VIBE CLUB — identidade noturna vinho: superfícies escuras e contraste acessível */
+[data-vibe-theme="velvet_gold"] {
+  --vibe-surface: #21111f;
+  --vibe-surface-alt: #2c1729;
+  --vibe-header-bg: linear-gradient(135deg, #210b1b 0%, #42152f 55%, #641d43 100%);
+  --vibe-header-text: #fff2f8;
+  --vibe-border: rgba(190, 70, 130, 0.42);
+  --vibe-border-soft: rgba(190, 120, 155, 0.22);
+  --vibe-accent: #c04b83;
+  --vibe-accent-2: #e0a0bd;
+  --vibe-shadow: 0 16px 38px -14px rgba(0, 0, 0, 0.72), 0 4px 12px -5px rgba(0, 0, 0, 0.5);
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-textured-card,
+[data-vibe-theme="velvet_gold"] .vibe-box,
+[data-vibe-theme="velvet_gold"] .orkut-box {
+  color: #f8eaf2;
+  background-color: var(--vibe-surface);
+  background-image: var(--vibe-grain), var(--vibe-pattern);
+  border-color: rgba(190, 120, 155, 0.3);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 16px 38px -14px rgba(0,0,0,.65);
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel {
+  color: #f8eaf2;
+  background-color: var(--vibe-surface-alt);
+  border-color: rgba(190, 120, 155, 0.22);
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-textured-navbar {
+  color: #f8eaf2;
+  background-color: #1b0d19;
+  background-image: var(--vibe-grain);
+  border-color: rgba(190, 120, 155, 0.3);
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-embossed-header {
+  background: linear-gradient(110deg, #321025, #551a3b 60%, #70234b);
+  color: #fff2f8;
+  border-color: rgba(226, 160, 190, 0.24);
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-textured-card .text-slate-900,
+[data-vibe-theme="velvet_gold"] .vibe-textured-card .text-slate-800,
+[data-vibe-theme="velvet_gold"] .vibe-textured-card .text-slate-700,
+[data-vibe-theme="velvet_gold"] .vibe-textured-card .text-slate-600,
+[data-vibe-theme="velvet_gold"] .vibe-textured-card .text-slate-500,
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel .text-slate-900,
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel .text-slate-800,
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel .text-slate-700,
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel .text-slate-600 {
+  color: #ead9e3;
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-textured-card input,
+[data-vibe-theme="velvet_gold"] .vibe-textured-card textarea,
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel input,
+[data-vibe-theme="velvet_gold"] .vibe-textured-subpanel textarea {
+  color: #fff2f8;
+  background-color: #180d18;
+  border-color: rgba(190, 120, 155, 0.3);
+}
+
+[data-vibe-theme="velvet_gold"] .vibe-tab {
+  color: #ead9e3;
+  background-color: #2b1728;
+  border-color: rgba(190, 120, 155, 0.24);
+}
