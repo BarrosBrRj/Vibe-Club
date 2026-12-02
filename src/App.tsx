@@ -23,8 +23,6 @@ import { AllModals } from './components/modals/AllModals';
 import { ModerationPanel } from './components/moderation/ModerationPanel';
 import { PWAInstallBanner } from './components/pwa/PWAInstallBanner';
 import { RealtimeNotificationAlert } from './components/notifications/RealtimeNotificationAlert';
-import { Vibe3DBackdrop } from './components/three/Vibe3DBackdrop';
-import { Vibe3DSocialStage } from './components/three/Vibe3DSocialStage';
 import { Sparkles, CheckCircle2, AlertCircle, Info } from 'lucide-react';
 
 const MainAppContent: React.FC = () => {
@@ -56,9 +54,6 @@ const MainAppContent: React.FC = () => {
       data-vibe-theme={textureTheme}
       className="min-h-screen text-slate-800 flex flex-col antialiased w-full max-w-full overflow-x-hidden m-0 p-0 font-sans relative"
     >
-      {/* 0. Engine Gráfico 3D WebGL em Tempo Real */}
-      <Vibe3DBackdrop theme={textureTheme} />
-
       <div className="relative z-10 min-h-screen flex flex-col w-full max-w-full">
         {/* 1. Global Navigation Bar */}
         <Navbar />
@@ -72,13 +67,7 @@ const MainAppContent: React.FC = () => {
 
             {/* Center Main Dynamic View Area */}
             <main className="flex-1 min-w-0 w-full max-w-full pb-20 lg:pb-6">
-              {(activeTab === 'home' || activeTab === 'feed') && <FeedView />}
-              {activeTab === 'world3d' && (
-                <Vibe3DSocialStage
-                  mode="fullscreen"
-                  onToggleFullscreen={() => setActiveTab('home')}
-                />
-              )}
+              {(activeTab === 'home' || activeTab === 'feed' || activeTab === 'world3d') && <FeedView />}
               {activeTab === 'videos' && <ReelsView />}
               {activeTab === 'apps' && <AppsHub />}
               {activeTab === 'profile' && <ProfileView />}
