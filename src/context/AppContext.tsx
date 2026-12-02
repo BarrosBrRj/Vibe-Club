@@ -434,9 +434,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const [activeLiveAlerts, setActiveLiveAlerts] = useState<NotificationItem[]>([]);
-  const [textureTheme, setTextureThemeState] = useState<TextureStudioTheme>(() => {
-    return safeStorage.getItem<TextureStudioTheme>('vibe_texture_theme', 'velvet_gold');
-  });
+  // Release edition uses a fixed 2D identity: dark wine, onyx and rose.
+  const [textureTheme, setTextureThemeState] = useState<TextureStudioTheme>('velvet_gold');
   const setTextureTheme = (theme: TextureStudioTheme) => {
     setTextureThemeState(theme);
     safeStorage.setItem('vibe_texture_theme', theme);
