@@ -4,10 +4,8 @@ const config: CapacitorConfig = {
   appId: 'br.com.vibeclube.app',
   appName: 'Vibe Clube',
   webDir: 'dist',
-  bundledWebRuntime: false,
   android: {
     allowMixedContent: false,
-    captureInput: true,
   },
   server: {
     androidScheme: 'https',
