@@ -2,12 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { 
   Search, Bell, MessageSquare, User as UserIcon, 
   Coins, Crown, LogOut, Settings, HelpCircle, 
-  ShieldAlert, PlusCircle, Wallet, ChevronDown, Box
+  ShieldAlert, PlusCircle, Wallet, ChevronDown
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { NotificationsPanel } from '../notifications/NotificationsPanel';
-import { TEXTURE_THEME_CONFIGS } from '../three/proceduralTextures';
-import { TextureStudioTheme } from '../../types';
 
 export const Navbar: React.FC = () => {
   const { 
@@ -30,9 +28,7 @@ export const Navbar: React.FC = () => {
     setIsHelpModalOpen, 
     setIsAdminModalOpen,
     allUsers,
-    communities,
-    textureTheme,
-    setTextureTheme
+    communities
   } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -168,18 +164,6 @@ export const Navbar: React.FC = () => {
               Vídeos
             </button>
             <button
-              onClick={() => setActiveTab('world3d')}
-              className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer flex items-center gap-1.5 ${
-                activeTab === 'world3d'
-                  ? 'vibe-tab-active'
-                  : 'text-slate-700 hover:text-purple-700 hover:bg-purple-50/80'
-              }`}
-              title="Explorar Galáxia Social 3D Interativa"
-            >
-              <Box className="w-3.5 h-3.5" />
-              <span>Mundo 3D</span>
-            </button>
-            <button
               onClick={() => setActiveTab('marketplace')}
               className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                 activeTab === 'marketplace'
@@ -267,32 +251,6 @@ export const Navbar: React.FC = () => {
                   )}
                 </div>
               )}
-            </div>
-
-            {/* Tactile 3D Texture Studio Theme Swatches */}
-            <div
-              className="hidden sm:flex items-center gap-1 px-2 py-1 rounded-xl vibe-textured-subpanel"
-              title="Textura 3D do Ambiente"
-            >
-              {(Object.keys(TEXTURE_THEME_CONFIGS) as TextureStudioTheme[]).map((key) => {
-                const cfg = TEXTURE_THEME_CONFIGS[key];
-                const isSelected = textureTheme === key;
-                return (
-                  <button
-                    key={key}
-                    type="button"
-                    onClick={() => setTextureTheme(key)}
-                    title={`Textura 3D: ${cfg.label}`}
-                    aria-label={`Textura 3D ${cfg.label}`}
-                    style={{ background: cfg.swatchGradient }}
-                    className={`w-4 h-4 rounded-full cursor-pointer transition-transform border ${
-                      isSelected
-                        ? 'scale-115 border-white ring-2 ring-amber-500 shadow-sm'
-                        : 'border-white/70 opacity-75 hover:opacity-100 hover:scale-105'
-                    }`}
-                  />
-                );
-              })}
             </div>
 
             {/* Authenticated Actions */}
