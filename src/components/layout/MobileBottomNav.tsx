@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, Compass, PlusCircle, MessageSquare, User, Box } from 'lucide-react';
+import { Home, Compass, PlusCircle, MessageSquare, User } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
 export const MobileBottomNav: React.FC = () => {
@@ -33,20 +33,6 @@ export const MobileBottomNav: React.FC = () => {
         >
           <Home className="w-4 h-4 mb-0.5" />
           <span className="text-[10px]">Início</span>
-        </button>
-
-        {/* 2. Mundo 3D */}
-        <button
-          id="mobile-nav-world3d"
-          onClick={() => setActiveTab('world3d')}
-          className={`flex flex-col items-center justify-center py-1 px-2 rounded-xl text-xs font-semibold cursor-pointer transition-colors ${
-            activeTab === 'world3d'
-              ? 'text-purple-700 font-extrabold bg-purple-100/70'
-              : 'text-slate-600 hover:text-purple-600'
-          }`}
-        >
-          <Box className="w-4 h-4 mb-0.5" />
-          <span className="text-[10px]">Mundo 3D</span>
         </button>
 
         {/* 3. Central Create Button (+) in Vibe Clube Gradient */}
