@@ -44,4 +44,33 @@ if (!gradle.includes('signingConfigs')) {
 }
 gradle = gradle.replace(/(buildTypes\s*\{\s*release\s*\{)/, '$1\n            signingConfig signingConfigs.release');
 fs.writeFileSync(appGradlePath, gradle);
-console.log('Android release configured: minSdk 24, compileSdk/targetSdk 36, secret-backed signing.');
+
+const manifestPath = path.join(root, 'android/app/src/main/AndroidManifest.xml');
+if (!fs.existsSync(manifestPath)) {
+  throw new Error('AndroidManifest.xml was not generated.');
+}
+let manifest = fs.readFileSync(manifestPath, 'utf8');
+manifest = manifest
+  .replace(/android:allowBackup="[^"]*"/, 'android:allowBackup="false"')
+  .replace(/android:usesCleartextTraffic="[^"]*"/, 'android:usesCleartextTraffic="false"')
+  .replace(/android:networkSecurityConfig="[^"]*"/, 'android:networkSecurityConfig="@xml/network_security_config"');
+if (!manifest.includes('android:allowBackup=')) {
+  manifest = manifest.replace(/<application\\b/, '<application android:allowBackup="false"');
+}
+if (!manifest.includes('android:usesCleartextTraffic=')) {
+  manifest = manifest.replace(/<application\\b/, '<application android:usesCleartextTraffic="false"');
+}
+if (!manifest.includes('android:networkSecurityConfig=')) {
+  manifest = manifest.replace(/<application\\b/, '<application android:networkSecurityConfig="@xml/network_security_config"');
+}
+fs.writeFileSync(manifestPath, manifest);
+
+const networkConfigPath = path.join(root, 'android/app/src/main/res/xml/network_security_config.xml');
+fs.mkdirSync(path.dirname(networkConfigPath), { recursive: true });
+fs.writeFileSync(networkConfigPath, `<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>
+`);
+
+console.log('Android release configured: minSdk 24, compileSdk/targetSdk 36, backup disabled, HTTPS-only traffic, secret-backed signing.');
