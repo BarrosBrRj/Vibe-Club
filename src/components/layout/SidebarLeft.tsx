@@ -269,13 +269,6 @@ export const SidebarLeft: React.FC = () => {
         
         <div className="p-2.5 space-y-1">
           <button
-            onClick={() => setActiveTab('world3d')}
-            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl bg-gradient-to-r from-purple-900/10 to-amber-500/15 hover:from-purple-900/20 hover:to-amber-500/25 border border-amber-500/30 text-purple-950 text-left font-extrabold cursor-pointer transition-all"
-          >
-            <span className="text-base">🌐</span>
-            <span>Mundo 3D Interativo</span>
-          </button>
-          <button
             onClick={() => setActiveTab('communities')}
             className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-xl hover:bg-purple-100/70 text-slate-800 hover:text-purple-800 text-left font-semibold cursor-pointer"
           >
