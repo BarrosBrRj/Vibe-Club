@@ -10,9 +10,11 @@
 - [x] Capacitor configurado para gerar o projeto Android no CI
 - [x] Workflow de validação TypeScript + build web
 - [x] Workflow manual/tag para gerar AAB assinado usando GitHub Secrets
-- [ ] Executar o workflow Android com uma keystore real
+- [ ] Gerar e conferir os ícones nativos Android e telas de abertura a partir da arte oficial do PWA.
+- [ ] Executar o workflow Android com uma keystore real.
 - [ ] Instalar e testar o AAB em aparelho Android físico
-- [ ] Confirmar login Google no APK/AAB instalado
+- [ ] Adaptar/testar Google Sign-In nativo: o código atual usa Firebase `signInWithPopup`, que precisa de solução própria para WebView Android.
+- [ ] Confirmar login Google no APK/AAB instalado e cadastrar SHA-1/SHA-256 da chave de upload e da chave Play App Signing no Firebase.
 
 ## GitHub Actions Secrets necessários
 Cadastre estes quatro secrets nas configurações do repositório, sem colocar os valores em arquivos:
