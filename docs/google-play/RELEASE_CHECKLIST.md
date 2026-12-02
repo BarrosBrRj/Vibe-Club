@@ -1,6 +1,10 @@
 # Vibe Clube — checklist de publicação Android
 
 ## Preparação no repositório
+- [x] Interface da branch preparada para 2D: removido o cenário 3D de fundo e o palco 3D da Home/Feed; mantidos Feed, Comunidades, Arcade, Encontros, Marketplace e demais módulos.
+- [x] Identidade visual aplicada: vinho escuro, ônix e rosé.
+- [x] Build web e TypeScript validados no GitHub Actions (execução associada ao commit `d92dbad`).
+- [x] Projeto Vercel `vibe-clube` conectado ao repositório para previews.
 - [x] Branch de preparação separada: `release/google-play-2d`
 - [x] Identificador Android definido: `br.com.vibeclube.app`
 - [x] Capacitor configurado para gerar o projeto Android no CI
