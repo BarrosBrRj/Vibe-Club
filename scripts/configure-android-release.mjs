@@ -42,6 +42,6 @@ if (!gradle.includes('signingConfigs')) {
 `;
   gradle = gradle.replace(/\s*buildTypes\s*\{/, `\n${signing}    buildTypes {`);
 }
-gradle = gradle.replace(/release\s*\{/, match => `${match}\n            signingConfig signingConfigs.release`);
+gradle = gradle.replace(/(buildTypes\s*\{\s*release\s*\{)/, '$1\n            signingConfig signingConfigs.release');
 fs.writeFileSync(appGradlePath, gradle);
 console.log('Android release configured: minSdk 24, compileSdk/targetSdk 36, secret-backed signing.');
