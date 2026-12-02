@@ -8,7 +8,6 @@ import { useApp } from '../../context/AppContext';
 import { CreatePostCard } from './CreatePostCard';
 import { PostCard } from './PostCard';
 import { ReelsView } from '../video/ReelsView';
-import { Vibe3DSocialStage } from '../three/Vibe3DSocialStage';
 
 export const FeedView: React.FC = () => {
   const { posts, currentUser, allUsers, setViewingUserId, setActiveTab, isUserBlocked } = useApp();
@@ -34,12 +33,6 @@ export const FeedView: React.FC = () => {
   return (
     <div className="space-y-4 font-sans w-full min-w-0">
 
-      {/* 0. Interactive 3D Social Galaxy Stage */}
-      <Vibe3DSocialStage
-        mode="embedded"
-        onToggleFullscreen={() => setActiveTab('world3d')}
-      />
-      
       {/* 1. Home Profile Dashboard */}
       {currentUser && (
         <div className="vibe-textured-card overflow-hidden">
